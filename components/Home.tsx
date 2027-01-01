@@ -8,7 +8,7 @@ import { problem } from '@/lib/problems'
 import { looksRight, type Scan } from '@/lib/scan'
 import { fillScreen, freeScreen, keepScreen, keptScreen } from '@/lib/screen'
 import type { Room } from '@/lib/useRoom'
-import { Mic, useField, useYear } from '@/components/ui/bits'
+import { Mic, useField } from '@/components/ui/bits'
 import { Credit } from '@/components/ui/credit'
 import { InstallCard } from '@/components/ui/install'
 import { MyRooms } from '@/components/phone/MyRooms'
@@ -75,7 +75,6 @@ function useKeptScreen() {
 /** Wide screens are the machine plugged into the TV; narrow ones are phones. No list of rooms on either. */
 export function Home() {
   const router = useRouter()
-  const year = useYear()
   const [busy, setBusy] = useState<'' | 'create' | 'attach'>('')
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
@@ -101,7 +100,7 @@ export function Home() {
           <div className="scene lobby">
             <Mic className="art" />
             <div className="txt">
-              <h1>{copy.home.title[0]}<br />{copy.home.title[1]} {year}</h1><p>{copy.about}</p>
+              <h1>{copy.home.title[0]}<br />{copy.home.title[1]}</h1><p>{copy.about}</p>
               {kept !== null && <button className="start big1 back" onClick={() => { fillScreen(); router.push('/tv') }} disabled={Boolean(busy)}>{copy.home.backTv(kept)}</button>}
               <button className={kept === null ? 'start big1' : 'start ghost'} onClick={create} disabled={Boolean(busy) || !ready}>{busy === 'create' ? copy.home.creating : copy.home.create}</button>
               <p className="hint">{busy === 'attach' ? copy.home.openingTv : copy.home.orCode}</p>
@@ -114,7 +113,7 @@ export function Home() {
       </main>
       <main className="phone narrow">
         <div className="page">
-          <div className="joinp"><Mic /><h1>{copy.home.title[0]}<br />{copy.home.title[1]} {year}</h1><p>{copy.home.phoneLine}</p></div>
+          <div className="joinp"><Mic /><h1>{copy.home.title[0]}<br />{copy.home.title[1]}</h1><p>{copy.home.phoneLine}</p></div>
           <MyRooms />
           <CodeForm />
           <p className="sub mt-3.5">{copy.home.help}</p>

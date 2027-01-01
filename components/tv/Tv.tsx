@@ -9,7 +9,7 @@ import { A_YEAR_AWAY, countingTo, GREETING, LAST_MINUTE, untilText } from '@/lib
 import { BUFFERING, PAUSED, Player, PLAYING } from '@/lib/player'
 import { fillScreen, freeScreen, keepScreen, keptScreen, useFilled, useTall, type Kept } from '@/lib/screen'
 import { clipTime, singers, sings, useRoom } from '@/lib/useRoom'
-import { CheerIcon, Mic, Qr, useAwake, useYear } from '@/components/ui/bits'
+import { CheerIcon, Mic, Qr, useAwake } from '@/components/ui/bits'
 import { Credit } from '@/components/ui/credit'
 import { Beside } from '@/components/ui/sheet'
 import { Phone } from '@/components/phone/Phone'
@@ -33,7 +33,6 @@ function insist(run: () => Promise<unknown>, wait: number) {
  */
 export function Tv({ searchOn }: { searchOn: boolean }) {
   const router = useRouter()
-  const year = useYear()
   useAwake()
   const [seat, setSeat] = useState<Kept | null>(null)
   const { address, online } = useAddress()
@@ -225,7 +224,7 @@ export function Tv({ searchOn }: { searchOn: boolean }) {
           <div className="scene lobby">
             <Mic className="art" />
             <div className="txt">
-              <h1>{copy.home.title[0]}<br />{copy.home.title[1]} {year}</h1><p>{copy.tv.waiting(room.queue.length)}</p>
+              <h1>{copy.home.title[0]}<br />{copy.home.title[1]}</h1><p>{copy.tv.waiting(room.queue.length)}</p>
               <div className="join">{joinQr}
                 <div className="code">{copy.tv.scan}<b data-testid="code">{code}</b>{wifi}
                   <div className="go">{room.queue.length > 0 && <button className="start" onClick={start}><Play className="i" aria-hidden />{listen ? copy.tv.startListen : copy.tv.start}</button>}
